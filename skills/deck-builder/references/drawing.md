@@ -43,6 +43,8 @@ LABELS
 </body></html>
 ```
 
+An arrowhead has the colour of its line: add 1 marker for each colour of line that has one.
+
 Shapes and lines go into the SVG. All words go into positioned blocks above it, because they wrap there. Every block has a left, a top and a width.
 
 **Light type needs a real light face.** When the picture shows the text heavier than the frame asks for, or in a wide face, the session has no condensed light font. Then use the closest sans serif it has, take 1 px off body text (never under 13), and check every line for overflow again.
@@ -68,7 +70,7 @@ Text on white is ink, the accent, the problem colour or the main grey. Never lig
 ## 3. Work out the geometry before writing a shape
 
 1. **Write the scale down first.** For each measure: the lowest and highest value of the axis, the pixel where each stands, and the pixels for 1 unit. Then list every mark with its value and its pixel position, and only then write the shapes. When the session can run a calculation, let it work out the positions.
-2. **Bars start at zero.** Length = value x pixels for 1 unit. The same measure keeps the same scale on the whole page.
+2. **Bars start at zero.** Length = value x pixels for 1 unit. A value below zero runs the other way from the same zero line, and a share of a total that includes a loss says so in the footnote. The same measure keeps the same scale on the whole page.
 3. **Circles show a value by area.** Radius = the largest radius x the square root of (value / largest value).
 4. **A share of a whole** adds up to the full length to the pixel. The last part takes the rounding.
 5. **Text width.** In a condensed face, 1 line holds about width / (size x 0.43) characters; in a normal face, width / (size x 0.52). A block that needs 1 line more than planned moves everything beneath it, so count before placing.
@@ -78,7 +80,7 @@ Text on white is ink, the accent, the problem colour or the main grey. Never lig
 ## 4. Parts used on many pages
 
 - **Large figure with a note:** the figure at size 26 in weight 300, accent or problem colour, and 1 line of size 15 beneath it. A 48 px icon stands 56 px to the left. A thin rule stands between 2 of them.
-- **Slim value chain:** 4 to 7 chevrons, 64 px high, from 200 to 1544, with names of the rows in the 144 px on the left. Each has an indented left edge of 16 px and a pointed right edge, 8 px apart from the next. The first has a flat left edge, the last a flat right edge. Pale grey, except the 1 stage the headline names. In each stand a 48 px icon and the name at size 17. Beneath: the flow as a straight line with a dot for each stage, then 2 or 3 aligned rows with thin rules. A tint runs down behind the 1 stage in the accent.
+- **Slim value chain:** 4 to 7 chevrons, 64 px high, from 200 to 1544, with names of the rows in the 144 px on the left. Each has an indented left edge of 16 px and a pointed right edge, 8 px apart from the next. The first has a flat left edge, the last a flat right edge. For a chevron from x to x + w, with top y and height h, the points are (x, y), (x + w - 16, y), (x + w, y + h/2), (x + w - 16, y + h), (x, y + h), (x + 16, y + h/2); the next one starts at x + w - 8. Pale grey, except the 1 stage the headline names. In each stand a 48 px icon and the name at size 17. Beneath: the flow as a straight line with a dot for each stage, then 2 or 3 aligned rows with thin rules. A tint runs down behind the 1 stage in the accent.
 - **Dumbbell row:** the start as a hollow or grey dot of radius 5, the end as a filled dot of radius 8, a straight line between them, both values beside their dots, the change in a column on the right.
 - **Risk matrix:** 3 to 5 levels each way, cells in quiet tints that darken towards the serious corner, each risk a numbered dot in the colour of its category, and beside it 1 plain line for each number.
 - **Legend:** at the bottom. Each mark has the shape it has in the exhibit: a 12 px square, a dot, a ring, a line. 20 px from mark to label, 30 px to the next.
@@ -97,7 +99,7 @@ Take the picture and open it at full size. Read it as the reader does, then go t
 3. Every figure on the page is in the list of facts or estimates, with its qualifier (about, over, up to).
 4. The finding is clear in 5 seconds with the sub-headline covered. If not, the exhibit is wrong and not the wording.
 5. The accent marks only what the headline names.
-6. 1 to 6 icons, each 48 to 90 px, none 2 times, each showing the thing its label names.
+6. 1 to 6 icons, or 1 for each stage of a chain, each 48 to 90 px, none 2 times, each showing the thing its label names.
 7. Nothing but the footnote is under 13 px, and no grey text is hard to read from 3 metres.
 8. No box, card, banner, table grid, arrow without a direction, dash, colon or full stop in the slide text.
 9. No large hole, and the left and right edges line up with the title and the page number.

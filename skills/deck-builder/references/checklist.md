@@ -4,7 +4,7 @@ The 1 list of rules every slide meets. Other files explain how to work; none rep
 
 **Message**
 1. The slide carries 1 message. The title line is "Deck title | Slide topic". The sub-headline is a conclusion, written as `language.md` says: 1 claim, about 20 words, 24 at most, never 2 facts joined by "so". The main exhibit proves it at full weight in the accent, never in a small marker or a note. Every other element proves the claim, explains its cause or gives its consequence; anything else goes.
-2. A board reader gets the point in 5 seconds, at full size and as a thumbnail, with the heading covered. Each shape, line and colour can be named in 1 sentence. Cover all labels: when most marks look the same, it is a table and not a chart, so find the figure that differs. Width, height and area never carry 3 measures at once, except in a bubble chart whose headline needs all 3. There is never a second table or a second date of the same data beside the main exhibit.
+2. A board reader gets the point in 5 seconds, at full size and as a thumbnail, with the heading covered. Each shape, line and colour can be named in 1 sentence. Cover all labels: when most marks look the same, it is a table and not a chart, so find the figure that differs. Width, height and area never carry 3 measures at once, except in a bubble chart or a bar Mekko whose headline needs all 3. There is never a second table or a second date of the same data beside the main exhibit.
 
 **Evidence**
 3. Every figure matches the source in meaning, keeps its qualifier (over, about, up to, expected) and carries a marker to its page in the footnote. Derived figures are labelled. Nothing is invented.

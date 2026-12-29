@@ -26,6 +26,8 @@ Open a file when its step comes, not all at the start.
 | A customer journey | `journey.md` |
 | Choosing a chart | `../chart-chooser/references/chart-families.md`, the index first |
 
+**The short route, for 1 to 3 easy slides** (0 or 1 point in `structure.md`): read `drawing.md`, `checklist.md`, `language.md`, the index and the 1 entry of the chart you choose, and 1 gallery page. The request card, a paper of 3 lines and the plan are a few lines each. Leave out the lists of `coverage.md`, published examples and the Icon Inventory. The checks of the finished page are never shortened.
+
 Open the gallery page for every kind of page in the plan before you draw it, and note in the Working Record what was taken from it. A kind without a gallery page is drawn first.
 
 ## Order of work

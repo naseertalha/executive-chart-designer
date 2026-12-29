@@ -21,7 +21,7 @@
 
 ## Gate 3. The finished pages, before delivery
 
-- Every fact has a source with a page or a link, and every estimate its basis.
+- Every fact has a source with a page or a link, and every estimate its basis. A concept slide marked "Illustrative" holds no figures; it holds only what is common knowledge in the field, and anything a specialist could dispute is looked up or left out.
 - Each sum, ratio and percentage was worked out again from the parts as printed on the page.
 - A quantity or a date that stands on 2 pages is the same on both.
 - Every exhibit has its facts, its data and its rebuild route. The heading of a concept picture ends with "Illustrative".
