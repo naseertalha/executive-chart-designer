@@ -1,0 +1,16 @@
+{
+  "name": "executive-chart-designer",
+  "owner": {
+    "name": "Talha Naseer"
+  },
+  "metadata": {
+    "description": "Executive slides that lead to a decision"
+  },
+  "plugins": [
+    {
+      "name": "executive-chart-designer",
+      "source": "./",
+      "description": "Turns any report, paper, data set or idea, quantitative or qualitative, into a consulting-grade executive deck or 1 to 3 slides: works out what the reader must decide, tests the thinking before anything is drawn, records every figure with its source, draws each finding with the chart that shows it best, and checks the pages before delivery. Also chooses charts, reviews slides and writes build briefs."
+    }
+  ]
+}
