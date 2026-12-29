@@ -14,6 +14,18 @@ Executive Chart Designer turns a report, paper, data set or idea, quantitative o
 - **What you do with it:** use the picture as the model for your own slide.
 - **What you need for an editable slide:** a PowerPoint add-in that captures the picture, such as Claude in PowerPoint or think-cell. A PNG cannot be edited in PowerPoint by itself. The build sheet and the data workbook that come with each deck give you the chart type, the figures and the colours.
 
+## What the slides look like
+
+[![Tea company: blending brings 43% of the profit with 14% of the capital](skills/deck-builder/references/gallery/05-value-chain-figures.jpg)](skills/deck-builder/references/gallery/05-value-chain-figures.jpg)
+
+| | |
+|---|---|
+| [![Food banks: 2 of the 4 districts hold less than a third of what they need](skills/deck-builder/references/gallery/01-numbers.jpg)](skills/deck-builder/references/gallery/01-numbers.jpg) | [![Electric bicycles: 9-fold growth by 2030, to 2 in every 5 bicycles](skills/deck-builder/references/gallery/03-market.jpg)](skills/deck-builder/references/gallery/03-market.jpg) |
+| [![City theatres: concerts bring 52% of the profit and receive 15% of the investment](skills/deck-builder/references/gallery/06-strategy.jpg)](skills/deck-builder/references/gallery/06-strategy.jpg) | [![Night bus: Milton brings 77% of the passengers](skills/deck-builder/references/gallery/04-market.jpg)](skills/deck-builder/references/gallery/04-market.jpg) |
+| [![Ice cream maker: it relies more on 1 farm, 3 shop chains and 1 season than a year ago](skills/deck-builder/references/gallery/02-numbers.jpg)](skills/deck-builder/references/gallery/02-numbers.jpg) | [![Garden group: 3 of the 5 businesses grew by more than 50%](skills/deck-builder/references/gallery/07-structure.jpg)](skills/deck-builder/references/gallery/07-structure.jpg) |
+
+Click a slide to see it in full size. Every company and figure in these examples is invented.
+
 ## Skills
 
 | Skill | Ask for it like this | What you get |
