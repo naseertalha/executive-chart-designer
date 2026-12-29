@@ -51,6 +51,10 @@ It never presents an invented number as a fact: every figure comes from the sour
 
 Install Executive Chart Designer from the plugin directory in Claude. Then start a new chat and ask for a slide, for example "Show me the strategy of a company I want to understand".
 
+## Privacy
+
+Nothing is collected, sent or kept. See [Privacy](PRIVACY.md).
+
 ## Licence
 
 MIT. See `LICENSE`. The icons come from the Tabler icon set (MIT). See `skills/deck-builder/references/icons/LICENSE.md`.

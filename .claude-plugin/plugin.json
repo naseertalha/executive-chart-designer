@@ -20,5 +20,6 @@
   "icon": "./.claude-plugin/icon.png",
   "homepage": "https://github.com/naseertalha/executive-chart-designer",
   "repository": "https://github.com/naseertalha/executive-chart-designer",
-  "supportUrl": "https://github.com/naseertalha/executive-chart-designer/issues"
+  "supportUrl": "https://github.com/naseertalha/executive-chart-designer/issues",
+  "privacyPolicyUrl": "https://github.com/naseertalha/executive-chart-designer/blob/directory/PRIVACY.md"
 }
