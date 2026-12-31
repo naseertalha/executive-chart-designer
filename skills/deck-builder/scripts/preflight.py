@@ -128,7 +128,8 @@ def check_quantities(q):
 
 def _num(s):
     m = re.search(r'-?\d[\d,]*\.?\d*', str(s).replace('\u2212', '-'))
-    return float(m.group(0).replace(',', '')) if m else None
+    v = float(m.group(0).replace(',', '')) if m else None
+    return -v if v and re.fullmatch(r'\(.*\)', str(s).strip()) else v          # (59) is a loss of 59
 
 
 def check_sums(sums):
@@ -142,8 +143,83 @@ def check_sums(sums):
             out.append(f"sum '{s['shown']}': 'how' must be 1 of {', '.join(how)}")
             continue
         got, step = how[s['how']]([float(x) for x in s['from']]), 10 ** -(len(d.group(1)) if d else 0)
-        if v is None or abs(abs(got) - abs(v)) > step * 1.001 and not s.get('rounded'):
+        if v is None or abs(abs(got) - abs(v)) > step * 0.5 + 1e-9 and not s.get('rounded'):
             out.append(f"page {s.get('page', '?')}: '{s['shown']}' does not follow from {s['from']} as printed ({got:.2f}). Show 1 more digit, or set 'rounded' and say so on the page")
+    return out
+
+
+def scale_faults(exhibits):
+    """A bar shows its value by its length, so its scale starts at 0."""
+    out = []
+    for e in exhibits:
+        t = re.sub(r'error bars?', '', f"{e['thinkcell']} {e['excel']}".lower())
+        if e.get('concept') or not re.search(r'\b(bars?|columns?|waterfall|mekko)\b', t):
+            continue
+        if re.search(r'gantt|invisible|no fill|table', t) and 'waterfall' not in t:    # a range or a period floats
+            continue
+        if e.get('scale_from') is None:
+            out.append(f"{e['page']} '{e['title']}': say where the scale of the bars starts (scale_from=)")
+        elif e['scale_from'] != 0:
+            out.append(f"{e['page']} '{e['title']}': the scale starts at {e['scale_from']}. Bars, columns and waterfalls start at 0")
+    return out
+
+
+def bridge_faults(exhibits):
+    """Every waterfall is added up again from its own rows: the start plus the steps is the end."""
+    out = []
+    for e in exhibits:
+        if e.get('concept') or 'waterfall' not in f"{e['thinkcell']} {e['excel']}".lower():
+            continue
+        rows, name = e['data'][1:], f"{e['page']} '{e['title']}'"
+        cols = [c for c in zip(*rows)][1:]
+        c = next((c for c in cols if all(_num(v) is not None for v in c)), None)
+        if c is None or len(c) < 3:
+            out.append(f'{name}: record the waterfall as [label, signed value], the start, the steps and the end')
+            continue
+        v, d = [_num(x) for x in c], re.search(r'\.(\d+)', str(c[-1]))
+        room = 10 ** -(len(d.group(1)) if d else 0) * 0.5 * (len(v) if e.get('rounded') else 1) + 1e-9
+        run = v[0]
+        for x in v[1:-1]:                                  # the same sum with the subtotals left out
+            run += 0 if abs(x - run) <= room else x
+        if min(abs(sum(v[:-1]) - v[-1]), abs(run - v[-1])) > room:
+            out.append(f"{name}: the start and the steps make {sum(v[:-1]):g}, and the end says {c[-1]}")
+    return out
+
+
+def _tokens(s):
+    """The numbers in a text, without years."""
+    return [t for t in re.findall(r'\d(?:[\d.,]*\d)?', str(s)) if not re.fullmatch(r'(19|20)\d\d', t)]
+
+
+def stranger_faults(w, body, large, exhibits):
+    """The stranger test (SKILL.md, step 8): somebody who saw the picture alone could read the slide."""
+    S, out = {s.get('page'): s for s in w.get('stranger', [])}, []
+    done = [p for p in body if p['name'] in S]
+    if len(body) <= 3:
+        out += [f"{p['name']}: no stranger test" for p in body if p not in done]
+    elif len(done) < 2:
+        out.append('stranger: test the page with the main idea and the hardest page')
+    for p in done:
+        n, s = p['name'], S[p['name']]
+        if s.get('by') not in ('fresh reader', 'builder, notes closed'):
+            out.append(f"{n}: stranger test: 'by' is 'fresh reader' or 'builder, notes closed'")
+        if weak(s.get('sentence'), 15) or s.get('same_message') is not True:
+            out.append(f'{n}: the sentence of the stranger is missing, or is not the sub-headline')
+        if flat(s.get('worked_out', '')).strip() != 'nothing':
+            out.append(f"{n}: the stranger had to work something out ({s.get('worked_out') or 'no answer'}). Draw it more plainly")
+        known = []
+        for i in s.get('numbers', []):
+            if weak(i.get('meaning'), 5) or weak(i.get('unit'), 1):
+                out.append(f"{n}: the stranger could not say what {i.get('shown') or 'a number'} counts, and in which unit")
+            else:
+                known.append(_tokens(i.get('shown')))
+        ends = [str(r[c]) for e in exhibits if e['page'] == n and 'waterfall' in f"{e['thinkcell']} {e['excel']}".lower()
+                for r in (e['data'][1], e['data'][-1]) for c in range(1, len(r)) if _num(r[c]) is not None]
+        for t in dict.fromkeys(large.get(n, []) + ends):
+            q = _tokens(t)
+            seen = {x for k in known if k and any(q[i:i + len(k)] == k for i in range(len(q))) for x in k}
+            if set(q) - seen:
+                out.append(f"{n}: '{t[:40]}' is a main number of the slide, and the stranger test does not explain it")
     return out
 
 
@@ -394,7 +470,7 @@ def final_faults(w, out_dir):
     for p in body:
         if p['name'] not in done:
             out.append(f"{p['name']}: no exhibit is recorded")
-    out += line_charts(ex)
+    out += line_charts(ex) + scale_faults(ex) + bridge_faults(ex) + stranger_faults(w, body, rd('large.json', {}), ex)
     # icons
     ok = {i['icon']: i for i in w.get('icons', [])}
     used = {i[0] for n in names for i in icons.get(n, [])}
@@ -473,6 +549,8 @@ def empty(n):
         first_cut=dict(answer='go | changed | told not to ask', words=''), colours=dict(subject='#', context='#', problem='#'),
         pages=[page(i + 1) for i in range(n)],
         facts=[dict(id='F01', text='<exact wording>', source='', page='', link='', date='')], estimates=[dict(id='E01', text='', basis='')],
+        stranger=[dict(page='', by='fresh reader | builder, notes closed', sentence='', same_message=None,
+                       numbers=[dict(shown='', meaning='<what it counts, for whom>', unit='')], worked_out='<nothing, or what had to be worked out>')],
         left_out=[], quantities=[], sums=[], events=[], icons=[dict(icon='', label='', object='', match=None)], limits='')
 
 

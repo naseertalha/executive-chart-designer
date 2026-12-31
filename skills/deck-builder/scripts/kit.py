@@ -10,7 +10,7 @@ Usage
     K.configure(deck='Deck Title', colours=K.make_palette('#17365D', problem='#A8472E'), work='work.json')
     h, s = X.stacked_100(...)                       # or K.rect, K.ln, K.tx for a picture of your own
     K.exhibit('p05', 'Demand met by income group, %', 'Stacked bar, 100%', 'Stacked bar, 100%', rows,
-              compares='the share met in each group with full supply', facts=['F03', 'F04'], source='Publisher (2025), Title (p.4)')
+              compares='the share met in each group with full supply', facts=['F03', 'F04'], scale_from=0, source='Publisher (2025), Title (p.4)')
     K.add('p05', K.page(5, 'Slide Topic', 'Sub-headline stating the conclusion', h, s, 'Source  Publisher (2025), Title (p.4)'))
     K.run()            # renders out/p05.png and prints any fault
 
@@ -338,12 +338,16 @@ def full(body, svg, bg=None):
 _SEEN = set()
 
 
-def exhibit(page, title, thinkcell, excel, data, shapes='', source='', compares='', facts=(), concept=False):
+def exhibit(page, title, thinkcell, excel, data, shapes='', source='', compares='', facts=(), concept=False,
+            scale_from=None, rounded=False):
     """Record an exhibit. Call once per exhibit.
     thinkcell / excel: the closest chart type and settings, so that the user can rebuild it natively.
     data: list of rows, first row = headers, exactly the numbers the exhibit draws.
     shapes: anything drawn as PowerPoint shapes on top.
     compares: what the reader compares, "___ with ___". facts: the ids in work.json behind its marks.
+    scale_from: the value at which the scale of the bars starts. A bar, a column or a waterfall starts at 0.
+    A waterfall is recorded as [label, signed value]: the start, the steps, the end, as printed. Set rounded=True when the
+    source rounds its own parts, and say so on the page.
     concept: True for a picture without scale, values or invented sizes; its title ends with 'Illustrative'.
     finalize.py turns these into Build Sheet.md and Exhibit Data.xlsx."""
     if re.search(r'not to scale|own reading', f'{shapes} {source} {title}', re.I):
@@ -353,8 +357,8 @@ def exhibit(page, title, thinkcell, excel, data, shapes='', source='', compares=
     if re.search(r'\bas .+ (changes|rises|falls|grows)\b|\bdepends on\b', compares, re.I):
         raise ValueError(f'{page}: "{compares}" is a calculation and not a comparison. Show 2 to 4 named cases as bars')
     e = dict(page=page, title=title, thinkcell=thinkcell, excel=excel, data=data, shapes=shapes, source=source,
-             compares=compares, facts=list(facts), concept=concept)
-    bad = line_charts([e])
+             compares=compares, facts=list(facts), concept=concept, scale_from=scale_from, rounded=rounded)
+    bad = line_charts([e]) + (preflight.scale_faults([e]) + preflight.bridge_faults([e]) if WORK else [])
     if bad and not concept:
         raise ValueError(bad[0])
     f = os.path.join(OUT, 'exhibits.json')
@@ -443,12 +447,14 @@ def run(verbose=True, numok=()):
     numok: page names allowed to carry number words (for example a cover quoting a title)."""
     _gate([j[0] for j in _JOBS])
     keep = {}
-    for n in ('icons', 'text', 'tops', 'checks'):
+    for n in ('icons', 'text', 'tops', 'checks', 'large'):
         f = os.path.join(OUT, n + '.json')
         keep[n] = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
     res = {}
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=os.environ.get('ECD_CHROME') or None)
+        cf = os.path.join(HOME, 'chrome')          # the browser that setup.sh found on this computer
+        chrome = os.environ.get('ECD_CHROME') or (open(cf, encoding='utf-8').read().strip() if os.path.exists(cf) else None)
+        b = p.chromium.launch(executable_path=chrome)
         pg = b.new_page(viewport={'width': 1600, 'height': 900}, device_scale_factor=2)
         for name, html, ics, objs, leg in _JOBS:
             f = os.path.abspath(os.path.join(OUT, f'{name}.html'))
@@ -499,6 +505,7 @@ def run(verbose=True, numok=()):
             keep['icons'][name], keep['checks'][name] = ics, [' '.join(map(str, x)) for x in iss]
             keep['text'][name] = ' '.join(r['full'] for r in rr)
             keep['tops'][name] = ' '.join(r['full'] for r in rr if r['y'] < 78)
+            keep['large'][name] = pg.evaluate(LARGE)
             res[name] = iss
             if verbose:
                 print(name, 'OK' if not iss else iss)
@@ -510,6 +517,10 @@ def run(verbose=True, numok=()):
 
 
 WEAK = ('droplet', 'percentage', 'scale', 'trending-up', 'chart-line', 'key', 'arrow-back-up', 'container', 'stack-2')
+LARGE = r"""()=>{const o=[]; document.querySelectorAll('.t').forEach(e=>{ if(e.id==='sub'||e.id==='foot'||e.getBoundingClientRect().top<78) return;
+ const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT); let k; while(k=w.nextNode())
+   if(/\d/.test(k.textContent)&&parseFloat(getComputedStyle(k.parentElement).fontSize)>=20) o.push(k.textContent.replace(/\s+/g,' ').trim()); });
+ return o}"""          # numbers in large type, for the stranger test
 BOXES = r"""()=>[...document.querySelectorAll('.chk')].map(e=>{const r=e.getBoundingClientRect(),c=e.cloneNode(true);
  c.querySelectorAll('sup').forEach(s=>s.remove());
  return {t:e.innerText.slice(0,40),full:c.textContent.replace(/\s+/g,' '),x:r.left,y:r.top,w:r.width,h:r.height,

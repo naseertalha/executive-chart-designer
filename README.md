@@ -56,7 +56,7 @@ Every page meets 1 short checklist (`skills/deck-builder/references/checklist.md
 
 ## What it needs
 
-The deck builder renders pages with Python and a headless browser. It needs Python 3.9 or later. The first time, Claude runs `skills/deck-builder/scripts/setup.sh`: in a folder of its own, `~/.ecd`, it installs Playwright (with Chromium), Pillow and openpyxl, and downloads the Roboto Condensed font (SIL Open Font Licence 1.1), the Tabler icon set (MIT) and country outlines (public domain data); under 1 GB in all, and nothing outside that folder except the browser of Playwright. The other 3 skills need nothing installed.
+The deck builder renders pages with Python and a headless browser. It needs Python 3.9 or later. The first time, Claude runs `skills/deck-builder/scripts/setup.sh`: in a folder of its own, `~/.ecd`, it installs Playwright, Pillow and openpyxl, downloads the browser Chromium when no Chrome or Chromium is found, and downloads the Roboto Condensed font (SIL Open Font Licence 1.1), the Tabler icon set (MIT) and country outlines (public domain data); under 1 GB in all, and nothing outside that folder except the browser of Playwright. The other 3 skills need nothing installed.
 
 ## What it does not do
 

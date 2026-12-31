@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-time setup for the deck-builder rendering kit.
-# Installs Playwright (with Chromium), Pillow and openpyxl, and downloads the Roboto Condensed font
+# Installs Playwright, Pillow and openpyxl, downloads a browser (Chromium) only when none is installed, and downloads the Roboto Condensed font
 # (SIL Open Font Licence 1.1) and the Tabler icon set (MIT), and the outlines of countries (public domain data, ISC package) into ~/.ecd (or $ECD_HOME).
 # Nothing else is downloaded, and no data leaves the machine.
 set -e
@@ -14,7 +14,9 @@ mkdir -p "$ECD/fonts"
 [ -d "$ECD/venv" ] || "${PY[@]}" -m venv "$ECD/venv"
 PY="$ECD/venv/bin/python"; [ -f "$PY" ] || PY="$ECD/venv/Scripts/python.exe"
 "$PY" -m pip install --quiet playwright pillow openpyxl
-"$PY" -m playwright install chromium
+CHROME=""
+for b in google-chrome google-chrome-stable chromium chromium-browser; do command -v "$b" >/dev/null 2>&1 && "$b" --version >/dev/null 2>&1 && { CHROME=$(command -v "$b"); break; }; done
+if [ -n "$CHROME" ]; then echo "$CHROME" > "$ECD/chrome"; else rm -f "$ECD/chrome"; "$PY" -m playwright install chromium; fi
 tmp=$(mktemp -d)
 cd "$tmp"
 get() {  # npm when it is installed, otherwise the same package from the npm registry with curl

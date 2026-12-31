@@ -125,4 +125,6 @@ if os.path.exists(exf):
     print('pages with no recorded exhibit (cover, section break or close expected):', missing)
 if work['paper'].get('attack', {}).get('by') != 'fresh reader':
     print('Say at delivery: No independent reader was used.')
+if any(s.get('by') == 'builder, notes closed' for s in work.get('stranger', [])):
+    print('Say at delivery: The builder did the stranger test alone.')
 print('done', os.path.join(a.dest, a.name + '.pdf'))

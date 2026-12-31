@@ -21,7 +21,7 @@ Output: the message as the audience will read it; the verdict (Board-ready, Fix 
 
 **When the user asks for a review,** the reviewer gets the request, if there is one, and the slide images first, without any notes, and works through `references/review-gates.md` in its order: reasoning, wording, evidence, exhibits, finish. Then check every figure and count against the source or the registers, name the 3 weakest slides with what a strong slide does that they do not, and give the ranked fixes.
 
-**When the deck-builder checks its own pages** (its step 8), the independent reader has already attacked the thinking before the drawing, and no second reader is started. The builder works through the gates from the images, and records measured results, not opinions: the output of `preflight.py final`, the 10 board questions with their pages, and for each page 1 way in which the nearest gallery page is better.
+**When the deck-builder checks its own pages** (its step 8), the independent reader has already attacked the thinking before the drawing. The only other reader is the 1 of the stranger test. The builder works through the gates from the images, and records measured results, not opinions: the output of `preflight.py final`, the 10 board questions with their pages, and for each page 1 way in which the nearest gallery page is better.
 
 **Gate:** a slide scoring below 4 on any test is rebuilt, not patched, and every other instance of the same defect is fixed in the same pass. Only the user approves a deck; a review never marks work as accepted.
 
