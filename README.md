@@ -1,22 +1,37 @@
 # Executive Chart Designer
 
-By Talha Naseer
+**Turns a report, a data set or an idea into executive slides, designed around the decision the reader has to make.**
 
-Version 1.4.0
-
-Executive Chart Designer turns a report, paper, data set or idea, quantitative or qualitative, into a consulting-grade executive deck, or helps with a single exhibit. It works out what the reader has to decide, thinks the answer through and attacks it before anything is drawn. Then it records every figure with its source, draws each finding with the chart that shows it best, and checks the pages before delivery.
-
-## Purpose
-
-**This plugin does not produce the final slide. It helps you imagine how the slide should look,** so that you can communicate with ease and lead your reader to a decision.
-
-- **What you get:** each slide as a PNG picture, with a PDF of the whole deck.
-- **What you do with it:** use the picture as the model for your own slide.
-- **What you need for an editable slide:** a PowerPoint add-in that captures the picture, such as Claude in PowerPoint or think-cell. A PNG cannot be edited in PowerPoint by itself. The build sheet and the data workbook that come with each deck give you the chart type, the figures and the colours.
-
-## What the slides look like
+Built by Talha Naseer, a strategic finance director with 15 years in finance.
 
 [![Tea company: blending brings 43% of the profit with 14% of the capital](skills/deck-builder/references/gallery/05-value-chain-figures.jpg)](skills/deck-builder/references/gallery/05-value-chain-figures.jpg)
+
+*Example slide. The company and its figures are invented.*
+
+## Why I built it
+
+AI tools can already produce a PowerPoint file. In my experience, the slides come out basic. This plugin works in a different order: it settles the message first, then chooses the chart that shows it best and draws the slide last.
+
+## What you get
+
+- **The slides:** each one as a picture (PNG), and the whole deck as a PDF.
+- **The build sheet:** the chart type, figures and colours of every exhibit, for rebuilding it in think-cell or Excel.
+- **The evidence:** a record of where each figure comes from. Estimates are marked as estimates.
+
+The picture shows how the finished slide should look. It is not an editable PowerPoint file; the build sheet covers that step.
+
+## Try it
+
+In Claude Code, type these 2 lines, 1 after the other:
+
+```
+/plugin marketplace add naseertalha/executive-chart-designer
+/plugin install executive-chart-designer@executive-chart-designer
+```
+
+Then attach a report and ask: "Turn this report into an executive deck."
+
+## What the slides look like
 
 | | |
 |---|---|
@@ -48,13 +63,6 @@ The deck builder renders pages with Python and a headless browser. It needs Pyth
 It never presents an invented number as a fact: every figure comes from the source or from a published one, with its page or link. Its own estimates are marked as estimates, with their basis. Its scripts send no data anywhere: they install the packages above and render pages on your own machine. When a deck needs published figures, Claude searches the web for them. It never puts an author's name on a slide and publishes nothing. The method was developed by the author.
 
 ## Install
-
-**In Claude Code,** type these 2 lines, 1 after the other:
-
-```
-/plugin marketplace add naseertalha/executive-chart-designer
-/plugin install executive-chart-designer@executive-chart-designer
-```
 
 **In the Claude app,** where your plan allows custom plugins, download this repository as a zip (green **Code** button, then **Download ZIP**) and upload it.
 
